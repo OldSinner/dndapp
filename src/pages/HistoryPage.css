@@ -1,0 +1,10 @@
+.history-page { display: grid; place-items: center; padding: 48px 24px 80px; background: radial-gradient(ellipse at 50% 35%, #4d311d55, transparent 65%), #100d0a; color: #eee1cd; }
+.history-page-content { width: min(100%, 850px); text-align: center; }
+.history-page-eyebrow { color: #bd9e6f; font: 10px/1.6 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .23em; margin: 0 0 14px; }
+.history-page h1 { margin: 0 0 28px; font-size: clamp(30px, 4.5vw, 52px); font-weight: normal; }
+.history-work-art { display: block; width: 100%; height: auto; max-height: 57svh; object-fit: contain; border: 1px solid #96704466; background: #19110b; box-shadow: 0 16px 70px #0006; }
+.history-page-joke { font-size: 16px; font-style: italic; line-height: 1.8; margin: 24px 0; color: #c5b292; }
+.history-page-back { display: inline-block; padding: 13px 22px; border: 1px solid #a17a45; color: #e3c494; background: #241a12; text-decoration: none; font-size: 13px; }
+.history-page-back:hover { background: #392719; border-color: #dfbd80; }
+.history-page-back:focus-visible { outline: 2px solid #ffe0a5; outline-offset: 5px; }
+@media (max-width: 600px) { .history-page { padding: 36px 18px 80px; } .history-work-art { max-height: none; } }

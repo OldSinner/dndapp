@@ -98,7 +98,4 @@
   .van-history h2 { font-size: 38px; }
 }
 
-.van-page .music-toggle { border-color: #7aa56b70; background: #0c1d14ed; color: #c4ddb5; }
-.van-page .music-toggle:hover { background: #203e29; }
-.van-page .music-toggle:focus-visible { outline-color: #c4ebba; }
 

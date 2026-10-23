@@ -1,0 +1,55 @@
+.lilth-page { background: radial-gradient(ellipse at 85% 0, #193b584d, transparent 45%), #080e18; color: #e3edf5; padding: 32px 0 80px; }
+.lilth-container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+.lilth-back { display: inline-block; margin-bottom: 28px; color: #9eb7cc; font: 12px/1.6 system-ui, sans-serif; text-decoration: none; }
+.lilth-back:hover { color: #d6f3ff; }
+.lilth-back:focus-visible { outline: 2px solid #8ecce6; outline-offset: 5px; }
+.lilth-profile { display: grid; grid-template-columns: 1.1fr 1fr; border: 1px solid #344f65; background: linear-gradient(135deg, #101e2e, #0c1522); }
+.lilth-portrait { width: 100%; height: 100%; min-height: 370px; object-fit: cover; object-position: 53% center; }
+.lilth-identity { padding: 36px; align-self: center; }
+.lilth-label, .lilth-facts dt { color: #90a8bc; font: 10px/1.6 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.lilth-identity h1 { font-weight: normal; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.15; margin: 8px 0 12px; }
+.lilth-subtitle { color: #acd6e9; font-size: 17px; font-style: italic; line-height: 1.5; margin: 0; }
+.lilth-intro { margin-top: 22px; }
+.lilth-intro-button { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 12px 18px; border: 1px solid #527d98; background: #152b3b; color: #d0eafa; text-align: left; cursor: pointer; }
+.lilth-intro-button:hover, .lilth-intro-button[aria-pressed='true'] { background: #1c394e; border-color: #8ecce6; }
+.lilth-intro-button:focus-visible { outline: 2px solid #d0eafa; outline-offset: 4px; }
+.lilth-intro-icon { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #527d98; border-radius: 50%; font: 11px system-ui, sans-serif; }
+.lilth-intro-hint { display: block; margin-top: 4px; color: #9eb7cc; font: 9px/1.5 system-ui, sans-serif; }
+.lilth-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 22px 0; margin: 24px 0; border-block: 1px solid #365b7870; }
+.lilth-facts dd { margin: 8px 0 0; }
+.lilth-page h2 { font-size: 23px; font-weight: normal; margin: 0 0 18px; }
+.lilth-page h3 { font-size: 18px; font-weight: normal; }
+.lilth-page p:not(.lilth-subtitle) { font: 14px/1.9 system-ui, sans-serif; color: #b7c7d6; }
+.lilth-page .lilth-empty { color: #849bad !important; font-style: italic !important; }
+.lilth-sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; padding: 40px 0; }
+.lilth-section { border-top: 1px solid #43667f; padding-top: 24px; }
+.lilth-section ul { padding: 0; list-style: none; }
+.lilth-entry-rules { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin: 18px 0 0; }
+.lilth-entry-rules dt { color: #90a8bc; font: 8px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+.lilth-entry-rules dd { color: #bfdfee; font-size: 12px; line-height: 1.5; margin: 5px 0 0; }
+.lilth-racial-traits { margin-top: 32px; }
+.lilth-racial-traits > h3 { font-size: 22px; color: #acd6e9; }
+.lilth-racial-traits h4 { font-size: 18px; font-weight: normal; margin: 20px 0 12px; }
+.lilth-quote { margin: 18px 0 0; padding-left: 14px; border-left: 1px solid #527d98; color: #acd6e9; font-size: 14px; font-style: italic; line-height: 1.7; }
+.lilth-section li + li { border-top: 1px solid #365b7870; padding-top: 12px; margin-top: 20px; }
+.lilth-history { position: relative; border-top: 1px solid #43667f; border-bottom: 1px solid #365b7870; padding: 50px 24px 60px; }
+.lilth-history::before { content: '✦'; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); padding: 0 18px; background: radial-gradient(ellipse at 85% 0, #193b584d, transparent 45%), #080e18; color: #acd6e9; font-size: 24px; }
+.lilth-history-heading { text-align: center; }
+.lilth-history h2 { font-size: 44px; margin: 0 0 15px; }
+.lilth-history-ornament { color: #527d98; font-size: 16px; }
+.lilth-history-text { max-width: 720px; margin: 30px auto 0; }
+.lilth-page .lilth-history-text > p { font: 17px/1.9 Georgia, 'Times New Roman', serif; margin: 0 0 16px; white-space: pre-line; }
+.lilth-history-text > p:first-child:not(.lilth-empty)::first-letter { float: left; font-size: 68px; line-height: .85; padding: 8px 12px 0 0; color: #acd6e9; }
+@media (max-width: 700px) {
+  .lilth-container { padding: 0 20px; }
+  .lilth-profile { grid-template-columns: 1fr; }
+  .lilth-portrait { min-height: 0; aspect-ratio: 1.3; }
+  .lilth-identity { padding: 28px 24px; }
+  .lilth-sections { grid-template-columns: 1fr; gap: 24px; }
+  .lilth-history { padding: 40px 12px; }
+  .lilth-history h2 { font-size: 38px; }
+}
+
+.lilth-identity h1, .lilth-page h2 { color: #d8edf7; }
+.lilth-section h3, .lilth-racial-traits h4 { color: #bed8e9; }
+.lilth-page ::selection { background: #315a76; color: #f1faff; }

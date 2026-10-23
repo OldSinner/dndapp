@@ -3,8 +3,12 @@ import { vanneaher } from "../../data/vanneaher";
 import type { CharacterEntry } from "../../data/vanneaher";
 import "./VanneaherPage.css";
 import VanneaherIntro from "./VanneaherIntro";
-import BackgroundMusic from "../../BackgroundMusic";
-import backgroundMusic from "../../../vannbg.mp3";
+import { AppLink } from "../../navigation";
+import {
+  useVanneaherEffects,
+  VanneaherAtmosphere,
+  VanneaherSigil,
+} from "./VanneaherEffects";
 
 function AbilitySection({
   id,
@@ -93,16 +97,17 @@ function AbilitySection({
 }
 
 export default function VanneaherPage() {
+  const pageRef = useVanneaherEffects();
   return (
-    <main className="van-page" aria-label={`Karta postaci: ${vanneaher.name}`}>
-      <BackgroundMusic
-        src={backgroundMusic}
-        activationSelector=".van-profile"
-        volume={0.15}
-      />
+    <main
+      ref={pageRef}
+      className="van-page"
+      aria-label={`Karta postaci: ${vanneaher.name}`}
+    >
+      <VanneaherAtmosphere />
       <div className="van-container">
         <nav className="van-navigation" aria-label="Nawigacja karty postaci">
-          <a href="/">← Wróć do bohaterów</a>
+          <AppLink href="/">← Wróć do bohaterów</AppLink>
           <span>
             Karta postaci <span aria-hidden="true">/</span> 02
           </span>
@@ -114,13 +119,15 @@ export default function VanneaherPage() {
               src={portrait}
               alt="Vanneaher w zielonym kapturze i ozdobnej masce, siedząca w karczmie"
             />
+            <VanneaherSigil />
             <figcaption>
               <span aria-hidden="true">✦</span> Vanneaher
             </figcaption>
           </figure>
           <div className="van-identity">
             <p className="van-eyebrow">
-              Kroniki bohaterów <span aria-hidden="true">/</span> Vanneaher
+              Legenda o Czterech Pomyłkach <span aria-hidden="true">/</span>{" "}
+              Vanneaher
             </p>
             <span className="van-field-label">Imię</span>
             <h1>{vanneaher.name}</h1>

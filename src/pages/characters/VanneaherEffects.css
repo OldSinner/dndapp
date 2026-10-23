@@ -1,0 +1,48 @@
+.van-page { position: relative; isolation: isolate; background: radial-gradient(ellipse at 70% 0, #16433188, transparent 45%), #07110d; --cursor-x: 50vw; --cursor-y: 25vh; }
+.van-atmosphere { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.van-aurora { position: absolute; width: 80vw; height: 70vh; border-radius: 50%; filter: blur(65px); opacity: .35; animation: van-aurora-drift 24s ease-in-out infinite alternate; background: radial-gradient(ellipse, #39845b66, #12482d30 40%, transparent 70%); }
+.van-aurora-one { top: -30vh; left: -15vw; }
+.van-aurora-two { right: -35vw; bottom: -15vh; animation-delay: -12s; background: radial-gradient(ellipse, #89a54b33, #145c4933 40%, transparent 70%); }
+.van-cursor-aura { position: absolute; inset: 0; background: radial-gradient(380px circle at var(--cursor-x) var(--cursor-y), #68c88812, transparent 80%); }
+.van-firefly { position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size); border-radius: 50%; background: #d6f8a5; box-shadow: 0 0 8px #b9ef82, 0 0 20px #70c87a80; animation: van-firefly-drift var(--duration) ease-in-out var(--delay) infinite; opacity: 0; }
+.van-container { position: relative; }
+.van-profile { position: relative; border-color: #91be7460; background: linear-gradient(135deg, #183c2b99, #0d1f18d9 55%, #163423aa); box-shadow: 0 0 70px #4f986713, inset 0 0 70px #0b161655; }
+.van-profile::before, .van-profile::after { content: ''; position: absolute; z-index: 2; width: 40px; height: 40px; pointer-events: none; border-color: #c9db93; border-style: solid; }
+.van-profile::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.van-profile::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+.van-portrait { background: #0b1b12; }
+.van-portrait img { transform: scale(1.045) translate(var(--portrait-x, 0px), var(--portrait-y, 0px)); transition: transform 1s ease-out; animation: van-portrait-reveal 1.8s ease-out both; }
+.van-portrait::after { z-index: 1; background: linear-gradient(180deg, #071b0b10, transparent 55%, #0a1510e6), linear-gradient(90deg, #072c1926, transparent 65%); box-shadow: inset 0 0 80px #07150a66; }
+.van-portrait figcaption { z-index: 3; }
+.van-magic-seal { position: absolute; z-index: 2; width: min(85%, 480px); aspect-ratio: 1; bottom: 3%; left: 50%; transform: translateX(-50%); pointer-events: none; opacity: .32; mix-blend-mode: screen; mask-image: linear-gradient(transparent, #000 35%); }
+.van-magic-seal svg { width: 100%; height: 100%; stroke: #cdf59b; stroke-width: .8; filter: drop-shadow(0 0 4px #9eea79); }
+.van-sigil-outer, .van-sigil-inner { transform-origin: 200px 200px; animation: van-sigil-turn 100s linear infinite; }
+.van-sigil-inner { animation-direction: reverse; animation-duration: 70s; }
+.van-sigil-stars { fill: #d7f5ae; }
+.van-identity h1 { color: #e3f0cc; text-shadow: 0 0 35px #98d87930; }
+.van-subtitle { text-shadow: 0 0 24px #91d47844; }
+.van-intro-button { position: relative; overflow: hidden; box-shadow: 0 0 25px #74b9680d, inset 0 0 20px #98c56a08; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.van-intro-button::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, #e0ffd41a 50%, transparent 75%); transform: translateX(-120%); pointer-events: none; }
+.van-intro-button:hover { transform: translateY(-2px); box-shadow: 0 0 30px #74b96825; }
+.van-intro-button:hover::after { animation: van-shimmer 1s ease; }
+.van-intro-button[aria-pressed='true'] .van-intro-icon { animation: van-voice-pulse 2.4s ease-in-out infinite; }
+.van-section-heading { padding-bottom: 18px; border-bottom: 1px solid #8dbd6840; }
+.van-section-number { display: grid; place-items: center; align-self: center; min-width: 28px; height: 28px; border: 1px solid #80a86c55; background: #4d744c18; box-shadow: 0 0 18px #79b85c0c; }
+.van-entries > li { position: relative; padding: 20px 14px; margin: 0 -14px; border-radius: 2px; transition: background .35s, box-shadow .35s; }
+.van-entries > li:hover { background: linear-gradient(110deg, #3d6a3530, #18291c0a); box-shadow: inset 2px 0 #b4d48a, 0 0 30px #69a6570a; }
+.van-entries > li:hover > h3, .van-entries > li:hover > h4 { color: #d5edac; text-shadow: 0 0 20px #94d57c44; }
+.van-entry-rules dd { border: 1px solid #7aa56b30; padding: 4px 8px; background: #4c724614; }
+.van-history { position: relative; background: radial-gradient(ellipse at center top, #5d9f4030, transparent 60%), linear-gradient(180deg, #10261966, #0b160e88); box-shadow: 0 -15px 80px #76b65708; }
+.van-history::before { content: '✦'; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); color: #c6e19b; background: #112319; padding: 0 18px; font-size: 24px; text-shadow: 0 0 18px #b5e89366; }
+.van-history h2 { text-shadow: 0 0 40px #9dda7040; }
+.van-history-text > p:first-child::first-letter { float: left; font-size: 68px; line-height: .85; padding: 8px 12px 0 0; color: #c8e3a3; text-shadow: 0 0 20px #a5d77933; }
+.van-effects-paused .van-atmosphere *, .van-effects-paused .van-magic-seal * { animation-play-state: paused; }
+@keyframes van-aurora-drift { to { transform: translate(15vw, 15vh) rotate(20deg) scale(1.2); } }
+@keyframes van-firefly-drift { 0%, 100% { opacity: 0; transform: translate(0, 20px); } 20%, 70% { opacity: .65; } 90% { opacity: 0; } 99% { transform: translate(var(--drift), -160px); } }
+@keyframes van-sigil-turn { to { transform: rotate(360deg); } }
+@keyframes van-portrait-reveal { from { opacity: 0; filter: brightness(.4) saturate(.4); } to { opacity: 1; filter: brightness(1) saturate(1); } }
+@keyframes van-shimmer { to { transform: translateX(120%); } }
+@keyframes van-voice-pulse { 50% { box-shadow: 0 0 0 7px #8ec76512, 0 0 22px #a1d67b33; } }
+@media (max-width: 650px) { .van-firefly:nth-child(n+17) { display: none; } .van-aurora { filter: blur(35px); } .van-magic-seal { width: 65%; bottom: 0; opacity: .24; } .van-entries > li { padding-right: 12px; padding-left: 12px; margin: 0 -12px; } }
+@media (pointer: coarse) { .van-cursor-aura { display: none; } .van-portrait img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .van-page *, .van-page *::before, .van-page *::after { animation: none !important; transition: none !important; } .van-firefly, .van-cursor-aura { display: none; } .van-portrait img { transform: none; } .van-intro-button:hover { transform: none; } }

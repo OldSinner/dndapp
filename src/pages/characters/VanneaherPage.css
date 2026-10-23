@@ -1,0 +1,104 @@
+.van-page { min-height: 100svh; background: radial-gradient(ellipse at 85% 10%, #28573d55, transparent 45%), #0a1510; color: #e6eee1; }
+.van-container { max-width: 1400px; margin: 0 auto; padding: 0 56px; }
+.van-navigation { display: flex; justify-content: space-between; align-items: center; min-height: 92px; gap: 20px; font: 10px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .16em; color: #91a594; }
+.van-page a { color: inherit; text-decoration: none; }
+.van-page a:hover { color: #c4ebba; }
+.van-page a:focus-visible { outline: 2px solid #91c583; outline-offset: 6px; }
+.van-navigation > a { color: #b0cda7; }
+.van-navigation > span > span { padding: 0 14px; color: #5c7d61; }
+.van-profile { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid #67916e40; background: #17362455; }
+.van-portrait { position: relative; margin: 0; min-height: 470px; overflow: hidden; }
+.van-portrait::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #0a1510bf); pointer-events: none; }
+.van-portrait img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
+.van-portrait figcaption { position: absolute; bottom: 25px; left: 28px; z-index: 1; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #d0e5c1; }
+.van-portrait figcaption span { margin-right: 10px; }
+.van-identity { padding: clamp(28px, 3.5vw, 56px); align-self: center; }
+.van-eyebrow, .van-field-label, .van-facts dt, .van-pending { font: 9px/1.6 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .2em; }
+.van-eyebrow { color: #94b18a; margin: 0 0 32px; }
+.van-eyebrow > span { padding: 0 8px; color: #48684c; }
+.van-field-label { color: #95aa91; }
+.van-identity h1 { font-size: clamp(40px, 4.8vw, 72px); font-weight: 400; margin: 7px 0; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.van-subtitle { color: #b1d39a; font-size: 20px; font-style: italic; margin: 0; }
+.van-intro { margin-top: 24px; }
+.van-intro-button { display: flex; align-items: center; gap: 15px; min-height: 62px; padding: 12px 18px; border: 1px solid #7aa56b66; background: linear-gradient(120deg, #34634840, #13312088); color: #d0e7b9; text-align: left; cursor: pointer; transition: background .2s, border-color .2s; }
+.van-intro-button:hover { border-color: #a5d28e; background: #699c5026; }
+.van-intro-button:focus-visible { outline: 2px solid #c4ebba; outline-offset: 4px; }
+.van-intro-button[aria-pressed='true'] { border-color: #a5d28e; }
+.van-intro-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #7aa56b55; border-radius: 50%; font: 11px system-ui, sans-serif; }
+.van-intro-hint { display: block; margin-top: 4px; font: 8px/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #a4bb97; }
+.van-intro-ornament { margin-left: 20px; color: #7aa56b; font-size: 23px; }
+.van-intro-error { font: 12px/1.6 system-ui, sans-serif; color: #e8b69b; }
+.van-divider { display: flex; align-items: center; gap: 16px; color: #94bd7c; margin: 25px 0; }
+.van-divider::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, #7aa56b55, transparent); }
+.van-facts { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0 0 28px; gap: 16px; }
+.van-facts dt { color: #a0b398; }
+.van-facts dd { margin: 8px 0 0; color: #cfe0c3; font-size: 19px; }
+.van-description h2 { font-size: 17px; font-weight: normal; margin: 0 0 10px; }
+.van-description p, .van-entries p { font: 13px/1.9 system-ui, sans-serif; margin: 0; color: #b7c8b4; }
+.van-description p + p { margin-top: 16px; }
+.van-page .van-placeholder { color: #97ad94; font-style: italic; }
+.van-section-nav { display: flex; gap: 34px; padding: 27px 0; border-bottom: 1px solid #67916e40; font: 10px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: #bad0ac; }
+.van-section-nav a:last-child { margin-left: auto; }
+.van-section-nav a span { margin-left: 15px; color: #7aa56b; }
+.van-abilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 40px 0 48px; }
+.van-section { padding: 0 30px; border-right: 1px solid #67916e35; scroll-margin-top: 24px; }
+.van-section:first-child { padding-left: 0; }
+.van-section:last-child { padding-right: 0; border: 0; }
+.van-section-heading { display: flex; gap: 13px; align-items: baseline; }
+.van-section-number { color: #96b87c; font-size: 12px; }
+.van-section h2 { font-size: clamp(18px, 1.9vw, 25px); font-weight: 400; margin: 0; }
+.van-empty { padding: 35px 0 16px; min-height: 170px; }
+.van-empty > span:first-child { font-size: 25px; color: #76946a; }
+.van-empty p { color: #a3b79a; font-size: 14px; font-style: italic; line-height: 1.6; margin: 12px 0 10px; }
+.van-pending { display: inline-block; color: #8ca382; font-size: 8px; }
+.van-entries { list-style: none; padding: 0; margin: 24px 0 0; }
+.van-entries li { padding: 18px 0; border-bottom: 1px solid #67916e30; }
+.van-entries h3, .van-entries h4 { font-weight: normal; font-size: 18px; margin: 0 0 8px; }
+.van-racial-traits { margin-top: 32px; }
+.van-racial-traits > h3 { color: #b1d39a; font-weight: normal; font-size: 22px; margin: 0; }
+.van-entry-detail { display: block; font: 10px/1.6 system-ui, sans-serif; color: #a7ca91; margin-bottom: 10px; }
+.van-entry-quote { margin: 16px 0 0; padding-left: 14px; border-left: 1px solid #7aa56b66; color: #b1d39a; font-size: 14px; font-style: italic; line-height: 1.7; }
+.van-entry-rules { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 18px 0 0; }
+.van-entry-rules dt { color: #91aa85; font: 8px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.van-entry-rules dd { margin: 4px 0 0; color: #bbd6a6; font-size: 12px; line-height: 1.5; }
+.van-history { border-top: 1px solid #67916e50; border-bottom: 1px solid #67916e30; padding: 50px 24px 60px; background: radial-gradient(ellipse at center top, #7aa56b0b, transparent 70%); scroll-margin-top: 24px; }
+.van-history-heading { text-align: center; }
+.van-history-heading .van-eyebrow { margin-bottom: 10px; display: block; }
+.van-history h2 { font-size: 44px; font-weight: 400; margin: 0 0 15px; }
+.van-history-ornament { color: #88ad71; font-size: 16px; }
+.van-history-text { max-width: 720px; margin: 30px auto 0; font-size: 17px; line-height: 1.9; color: #c1d0b9; }
+.van-history-text.van-placeholder { text-align: center; }
+.van-history-text p { margin: 0 0 16px; white-space: pre-line; }
+.van-footer { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; color: #87a07b; font-size: 11px; letter-spacing: .08em; }
+@media (min-width: 1600px) { .van-portrait { min-height: 530px; } }
+@media (max-width: 900px) {
+  .van-container { padding: 0 28px; }
+  .van-profile { grid-template-columns: 1fr 1fr; }
+  .van-portrait { min-height: 460px; }
+  .van-identity { padding: 28px; }
+  .van-section { padding: 0 18px; }
+  .van-section-nav { gap: 20px; font-size: 9px; }
+}
+@media (max-width: 650px) {
+  .van-container { padding: 0 20px; }
+  .van-navigation { min-height: 74px; font-size: 8px; letter-spacing: .1em; }
+  .van-profile { grid-template-columns: 1fr; }
+  .van-portrait { min-height: 0; aspect-ratio: 1.15; }
+  .van-portrait img { object-position: 50% 30%; }
+  .van-identity { padding: 28px 24px; }
+  .van-eyebrow { margin-bottom: 22px; }
+  .van-identity h1 { font-size: 48px; }
+  .van-section-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .van-section-nav a:last-child { margin-left: 0; }
+  .van-abilities { grid-template-columns: 1fr; padding: 12px 0 28px; }
+  .van-section, .van-section:first-child, .van-section:last-child { border: 0; border-bottom: 1px solid #67916e30; padding: 28px 0 16px; }
+  .van-section h2 { font-size: 25px; }
+  .van-empty { min-height: 0; padding-top: 24px; }
+  .van-history { padding: 40px 12px; }
+  .van-history h2 { font-size: 38px; }
+}
+
+.van-page .music-toggle { border-color: #7aa56b70; background: #0c1d14ed; color: #c4ddb5; }
+.van-page .music-toggle:hover { background: #203e29; }
+.van-page .music-toggle:focus-visible { outline-color: #c4ebba; }
+

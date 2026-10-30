@@ -1,6 +1,7 @@
 import { AppLink } from "../navigation";
 import workInProgress from "../assets/history-work-in-progress.png";
 import "./HistoryPage.css";
+import InteractiveMap from '../components/InteractiveMap';
 
 export default function HistoryPage() {
   return (
@@ -10,7 +11,11 @@ export default function HistoryPage() {
     >
       <div className="history-page-content">
         <p className="history-page-eyebrow">Legenda o Czterech Pomyłkach</p>
-        <h1 id="game-history-title">Historia jeszcze się pisze…</h1>
+        <h1 id="game-history-title">Historia świata</h1>
+        <AppLink className="history-page-back" href="/">← Wróć do bohaterów</AppLink>
+        <InteractiveMap />
+        <section className="history-in-progress" aria-labelledby="history-in-progress-title">
+        <h2 id="history-in-progress-title">Historia jeszcze się pisze…</h2>
         <img
           className="history-work-art"
           src={workInProgress}
@@ -24,6 +29,7 @@ export default function HistoryPage() {
         <AppLink className="history-page-back" href="/">
           ← Wróć do bohaterów
         </AppLink>
+        </section>
       </div>
     </main>
   );

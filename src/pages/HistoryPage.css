@@ -1,5 +1,7 @@
 .history-page { display: grid; place-items: center; padding: 48px 24px 80px; background: radial-gradient(ellipse at 50% 35%, #4d311d55, transparent 65%), #100d0a; color: #eee1cd; }
-.history-page-content { width: min(100%, 850px); text-align: center; }
+.history-page-content { width: min(100%, 1320px); min-width: 0; text-align: center; }
+.history-in-progress { max-width: 850px; margin: 0 auto; }
+.history-in-progress h2 { font-size: clamp(26px, 3vw, 38px); font-weight: normal; margin: 0 0 24px; }
 .history-page-eyebrow { color: #bd9e6f; font: 10px/1.6 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .23em; margin: 0 0 14px; }
 .history-page h1 { margin: 0 0 28px; font-size: clamp(30px, 4.5vw, 52px); font-weight: normal; }
 .history-work-art { display: block; width: 100%; height: auto; max-height: 57svh; object-fit: contain; border: 1px solid #96704466; background: #19110b; box-shadow: 0 16px 70px #0006; }

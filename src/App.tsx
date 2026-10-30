@@ -12,6 +12,9 @@ import MainIntro from "./MainIntro";
 import type { MainIntroHandle } from "./MainIntro";
 import "./Entrance.css";
 import HistoryPage from "./pages/HistoryPage";
+import AvailableCharactersPage from './pages/AvailableCharactersPage';
+import AvailableCharacterPage from './pages/AvailableCharacterPage';
+import { availableCharacters } from './data/availableCharacters';
 
 const heroes = [
   {
@@ -53,16 +56,22 @@ export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const character = heroes.find((hero) => path === `/postacie/${hero.slug}`);
   const isHistory = path === "/historia";
+  const isAvailableCharacters = path === '/postacie-do-wyboru';
+  const availableCharacter = availableCharacters.find(entry => path === `/postacie-do-wyboru/${entry.id}`);
 
   useEffect(() => {
     document.title = !hasEntered
       ? "Legenda o Czterech Pomyłkach"
+      : availableCharacter
+        ? `${availableCharacter.name} · Postacie do wyboru`
+      : isAvailableCharacters
+        ? 'Postacie do wyboru · Legenda o Czterech Pomyłkach'
       : isHistory
         ? "Historia gry · Legenda o Czterech Pomyłkach"
         : character
           ? `${character.name} · Legenda o Czterech Pomyłkach`
           : "Legenda o Czterech Pomyłkach";
-  }, [character, isHistory, hasEntered]);
+  }, [character, isHistory, isAvailableCharacters, availableCharacter, hasEntered]);
 
   const Page = character?.Page;
   return (
@@ -71,8 +80,12 @@ export default function App() {
         <HomePage hasEntered={false} onEnter={() => setHasEntered(true)} />
       ) : Page ? (
         <Page />
+      ) : availableCharacter ? (
+        <AvailableCharacterPage key={availableCharacter.id} character={availableCharacter} />
       ) : isHistory ? (
         <HistoryPage />
+      ) : isAvailableCharacters ? (
+        <AvailableCharactersPage />
       ) : (
         <HomePage hasEntered onEnter={() => setHasEntered(true)} />
       )}
@@ -205,6 +218,7 @@ function HomePage({
             ✦
           </span>
         </AppLink>
+        <AppLink className="home-roster-link" href="/postacie-do-wyboru"><span aria-hidden="true">◇</span> Postacie do wyboru <span aria-hidden="true">↗</span></AppLink>
       </div>
       <MainIntro
         ref={introRef}

@@ -1,5 +1,9 @@
 .chronicle { isolation: isolate; }
-.home-intro { position: absolute; z-index: 3; top: calc(50% + 48px); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); }
+.home-intro { position: absolute; z-index: 3; top: calc(50% + 108px); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); }
+.home-roster-link { position: absolute; z-index: 3; top: calc(50% + 48px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 44px; width: max-content; max-width: calc(100% - 40px); padding: 12px 22px; border: 1px solid #b3935c99; background: linear-gradient(150deg, #332418f5, #17100bf5); box-shadow: 0 4px 24px #0008; color: #e2c99f; text-decoration: none; font-size: 14px; letter-spacing: .06em; }
+.home-roster-link:hover { color: #fff0d3; border-color: #edc888; box-shadow: 0 0 25px #c1913b30; }
+.home-roster-link:focus-visible { outline: 2px solid #ffe0a5; outline-offset: 5px; }
+.home-roster-link > span { color: #bd955c; }
 .home-intro-button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 10px 18px; border: 1px solid #b3935c77; background: #17100bea; color: #e2c99f; font: 10px/1.5 system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; box-shadow: 0 4px 20px #0008; transition: background .3s, border-color .3s, box-shadow .3s; }
 .home-intro-button:hover, .home-intro-button[aria-pressed='true'] { background: #342414f2; border-color: #e1bc7e; box-shadow: 0 0 22px #d9a65326; }
 .home-intro-button:focus-visible { outline: 2px solid #ffe0a5; outline-offset: 5px; }

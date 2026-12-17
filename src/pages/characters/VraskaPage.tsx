@@ -1,7 +1,13 @@
 import portrait from "../../../kthumb.png";
 import { vraska } from "../../data/vraska";
 import { AppLink } from "../../navigation";
+import VraskaIntro from "./VraskaIntro";
 import "./VraskaPage.css";
+import {
+  useVraskaEffects,
+  VraskaAtmosphere,
+  VraskaSigil,
+} from "./VraskaEffects";
 
 const sections = [
   {
@@ -26,11 +32,15 @@ const sections = [
 ];
 
 export default function VraskaPage() {
+  const pageRef = useVraskaEffects();
+
   return (
     <main
+      ref={pageRef}
       className="vraska-page"
       aria-label={`Karta postaci: ${vraska.name}`}
     >
+      <VraskaAtmosphere />
       <div className="vraska-container">
         <nav className="vraska-navigation" aria-label="Nawigacja karty postaci">
           <AppLink href="/">← Wróć do bohaterów</AppLink>
@@ -42,6 +52,7 @@ export default function VraskaPage() {
         <header className="vraska-profile">
           <figure className="vraska-portrait">
             <img src={portrait} alt={`${vraska.name} w ciemnym kapturze`} />
+            <VraskaSigil />
             <figcaption>
               <span aria-hidden="true">✦</span> {vraska.name}
             </figcaption>
@@ -54,6 +65,7 @@ export default function VraskaPage() {
             <span className="vraska-field-label">Imię</span>
             <h1>{vraska.name}</h1>
             <p className="vraska-subtitle">{vraska.title}</p>
+            <VraskaIntro />
             <div className="vraska-divider" aria-hidden="true">
               <span>✧</span>
             </div>
@@ -67,7 +79,10 @@ export default function VraskaPage() {
                 <dd>{vraska.characterClass || "—"}</dd>
               </div>
             </dl>
-            <section className="vraska-description" aria-labelledby="vraska-description-title">
+            <section
+              className="vraska-description"
+              aria-labelledby="vraska-description-title"
+            >
               <h2 id="vraska-description-title">Opis postaci</h2>
               {vraska.description.length ? (
                 vraska.description.map((paragraph) => (
@@ -105,9 +120,7 @@ export default function VraskaPage() {
                         </span>
                       )}
                       <p>{entry.description}</p>
-                      {entry.quote && (
-                        <blockquote>„{entry.quote}”</blockquote>
-                      )}
+                      {entry.quote && <blockquote>„{entry.quote}”</blockquote>}
                       {(entry.usage || entry.availability) && (
                         <dl className="vraska-entry-rules">
                           {entry.usage && (

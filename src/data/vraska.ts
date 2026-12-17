@@ -93,7 +93,7 @@ export const vraska = {
     {
       name: "Goblinia Zwinność",
       description:
-        "Drobna budowa i szybkie ruchy pozwalają Vrasce sprawnie przeciskać się przez ciasne przejścia, unikać przeszkód i poruszać się tam, gdzie więksi mieliby problem.",
+        "Drobna budowa i szybkie ruchy pozwalają Vrasce sprawnie przeciskać s`ię przez ciasne przejścia, unikać przeszkód i poruszać się tam, gdzie więksi mieliby problem.",
     },
     {
       name: "Goblińska Sieć Przemytnicza",

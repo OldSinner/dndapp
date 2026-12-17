@@ -19,6 +19,13 @@
 .vraska-field-label { color: #c59b9d; }
 .vraska-identity h1 { font-size: clamp(40px, 4.8vw, 72px); font-weight: 400; margin: 7px 0; letter-spacing: -.045em; overflow-wrap: anywhere; }
 .vraska-subtitle { color: #edaaa6; font-size: 20px; font-style: italic; margin: 0; }
+.vraska-intro { margin-top: 24px; }
+.vraska-intro-button { display: flex; align-items: center; gap: 15px; min-height: 62px; padding: 12px 18px; border: 1px solid #a8586080; background: linear-gradient(120deg, #67252d55, #28131688); color: #f0d7d1; text-align: left; cursor: pointer; transition: background .2s, border-color .2s; }
+.vraska-intro-button:hover, .vraska-intro-button[aria-pressed='true'] { border-color: #e0807b; background: #67252d80; }
+.vraska-intro-button:focus-visible { outline: 2px solid #f0b2b1; outline-offset: 4px; }
+.vraska-intro-icon { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #a8586080; border-radius: 50%; font: 11px system-ui, sans-serif; }
+.vraska-intro-hint { display: block; margin-top: 4px; color: #c29499; font: 8px/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.vraska-intro-error { font: 12px/1.6 system-ui, sans-serif; color: #e8b69b; }
 .vraska-divider { display: flex; align-items: center; gap: 16px; color: #df837e; margin: 25px 0; }
 .vraska-divider::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, #c15c6555, transparent); }
 .vraska-facts { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0 0 28px; gap: 16px; }

@@ -1,0 +1,101 @@
+.ely-page { min-height: 100svh; background: radial-gradient(ellipse at 85% 10%, #49335455, transparent 45%), #120e18; color: #eee6e1; }
+.ely-container { max-width: 1400px; margin: 0 auto; padding: 0 56px; }
+.ely-navigation { display: flex; justify-content: space-between; align-items: center; min-height: 92px; gap: 20px; font: 10px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .16em; color: #ab9eaf; }
+.ely-page a { color: inherit; text-decoration: none; }
+.ely-page a:hover { color: #ead0ab; }
+.ely-page a:focus-visible { outline: 2px solid #c5a383; outline-offset: 6px; }
+.ely-navigation > a { color: #d3bba7; }
+.ely-navigation > span > span { padding: 0 14px; color: #816878; }
+.ely-profile { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid #a187a740; background: #30203855; }
+.ely-portrait { position: relative; margin: 0; min-height: 470px; overflow: hidden; }
+.ely-portrait::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #120e18bf); pointer-events: none; }
+.ely-portrait img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
+.ely-portrait figcaption { position: absolute; bottom: 25px; left: 28px; z-index: 1; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #eadac1; }
+.ely-portrait figcaption span { margin-right: 10px; }
+.ely-identity { padding: clamp(28px, 3.5vw, 56px); align-self: center; }
+.ely-eyebrow, .ely-field-label, .ely-facts dt, .ely-pending { font: 9px/1.6 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .2em; }
+.ely-eyebrow { color: #bfa6bc; margin: 0 0 32px; }
+.ely-eyebrow > span { padding: 0 8px; color: #705570; }
+.ely-field-label { color: #b6a1b5; }
+.ely-identity h1 { font-size: clamp(40px, 4.8vw, 72px); font-weight: 400; margin: 7px 0; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.ely-subtitle { color: #d8b99a; font-size: 20px; font-style: italic; margin: 0; }
+.ely-intro { margin-top: 24px; }
+.ely-intro-button { display: flex; align-items: center; gap: 15px; min-height: 62px; padding: 12px 18px; border: 1px solid #b393ba66; background: linear-gradient(120deg, #63348640, #28133188); color: #ead6ff; text-align: left; cursor: pointer; transition: background .2s, border-color .2s; }
+.ely-intro-button:hover { border-color: #cb9aef; background: #9950cc26; }
+.ely-intro-button:focus-visible { outline: 2px solid #ead0ab; outline-offset: 4px; }
+.ely-intro-button[aria-pressed='true'] { border-color: #cb9aef; }
+.ely-intro-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #b393ba55; border-radius: 50%; font: 11px system-ui, sans-serif; }
+.ely-intro-hint { display: block; margin-top: 4px; font: 8px/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #bca4d0; }
+.ely-intro-ornament { margin-left: 20px; color: #b393ba; font-size: 23px; }
+.ely-intro-error { font: 12px/1.6 system-ui, sans-serif; color: #e8b69b; }
+.ely-divider { display: flex; align-items: center; gap: 16px; color: #c9a67c; margin: 25px 0; }
+.ely-divider::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, #b393ba55, transparent); }
+.ely-facts { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0 0 28px; gap: 16px; }
+.ely-facts dt { color: #b9a6b9; }
+.ely-facts dd { margin: 8px 0 0; color: #e4d2cf; font-size: 19px; }
+.ely-description h2 { font-size: 17px; font-weight: normal; margin: 0 0 10px; }
+.ely-description p, .ely-entries p { font: 13px/1.9 system-ui, sans-serif; margin: 0; color: #c8b9c8; }
+.ely-description p + p { margin-top: 16px; }
+.ely-page .ely-placeholder { color: #af9bb0; font-style: italic; }
+.ely-section-nav { display: flex; gap: 34px; padding: 27px 0; border-bottom: 1px solid #a187a740; font: 10px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: #d6bfd0; }
+.ely-section-nav a:last-child { margin-left: auto; }
+.ely-section-nav a span { margin-left: 15px; color: #b393ba; }
+.ely-abilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 40px 0 48px; }
+.ely-section { padding: 0 30px; border-right: 1px solid #a187a735; scroll-margin-top: 24px; }
+.ely-section:first-child { padding-left: 0; }
+.ely-section:last-child { padding-right: 0; border: 0; }
+.ely-section-heading { display: flex; gap: 13px; align-items: baseline; }
+.ely-section-number { color: #c5a582; font-size: 12px; }
+.ely-section h2 { font-size: clamp(18px, 1.9vw, 25px); font-weight: 400; margin: 0; }
+.ely-empty { padding: 35px 0 16px; min-height: 170px; }
+.ely-empty > span:first-child { font-size: 25px; color: #a88eac; }
+.ely-empty p { color: #baa7bb; font-size: 14px; font-style: italic; line-height: 1.6; margin: 12px 0 10px; }
+.ely-pending { display: inline-block; color: #aa95ac; font-size: 8px; }
+.ely-entries { list-style: none; padding: 0; margin: 24px 0 0; }
+.ely-entries li { padding: 18px 0; border-bottom: 1px solid #a187a730; }
+.ely-entries h3, .ely-entries h4 { font-weight: normal; font-size: 18px; margin: 0 0 8px; }
+.ely-racial-traits { margin-top: 32px; }
+.ely-racial-traits > h3 { color: #d8b99a; font-weight: normal; font-size: 22px; margin: 0; }
+.ely-entry-detail { display: block; font: 10px/1.6 system-ui, sans-serif; color: #cfb19a; margin-bottom: 10px; }
+.ely-entry-quote { margin: 16px 0 0; padding-left: 14px; border-left: 1px solid #b393ba66; color: #d8b99a; font-size: 14px; font-style: italic; line-height: 1.7; }
+.ely-entry-rules { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 18px 0 0; }
+.ely-entry-rules dt { color: #b59db5; font: 8px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.ely-entry-rules dd { margin: 4px 0 0; color: #dcc3ab; font-size: 12px; line-height: 1.5; }
+.ely-history { border-top: 1px solid #a187a750; border-bottom: 1px solid #a187a730; padding: 50px 24px 60px; background: radial-gradient(ellipse at center top, #b393ba0b, transparent 70%); scroll-margin-top: 24px; }
+.ely-history-heading { text-align: center; }
+.ely-history-heading .ely-eyebrow { margin-bottom: 10px; display: block; }
+.ely-history h2 { font-size: 44px; font-weight: 400; margin: 0 0 15px; }
+.ely-history-ornament { color: #bc9b7c; font-size: 16px; }
+.ely-history-text { max-width: 720px; margin: 30px auto 0; font-size: 17px; line-height: 1.9; color: #d1bfd0; }
+.ely-history-text.ely-placeholder { text-align: center; }
+.ely-history-text p { margin: 0 0 16px; white-space: pre-line; }
+.ely-footer { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; color: #a991aa; font-size: 11px; letter-spacing: .08em; }
+@media (min-width: 1600px) { .ely-portrait { min-height: 530px; } }
+@media (max-width: 900px) {
+  .ely-container { padding: 0 28px; }
+  .ely-profile { grid-template-columns: 1fr 1fr; }
+  .ely-portrait { min-height: 460px; }
+  .ely-identity { padding: 28px; }
+  .ely-section { padding: 0 18px; }
+  .ely-section-nav { gap: 20px; font-size: 9px; }
+}
+@media (max-width: 650px) {
+  .ely-container { padding: 0 20px; }
+  .ely-navigation { min-height: 74px; font-size: 8px; letter-spacing: .1em; }
+  .ely-profile { grid-template-columns: 1fr; }
+  .ely-portrait { min-height: 0; aspect-ratio: 1.15; }
+  .ely-portrait img { object-position: 50% 30%; }
+  .ely-identity { padding: 28px 24px; }
+  .ely-eyebrow { margin-bottom: 22px; }
+  .ely-identity h1 { font-size: 48px; }
+  .ely-section-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ely-section-nav a:last-child { margin-left: 0; }
+  .ely-abilities { grid-template-columns: 1fr; padding: 12px 0 28px; }
+  .ely-section, .ely-section:first-child, .ely-section:last-child { border: 0; border-bottom: 1px solid #a187a730; padding: 28px 0 16px; }
+  .ely-section h2 { font-size: 25px; }
+  .ely-empty { min-height: 0; padding-top: 24px; }
+  .ely-history { padding: 40px 12px; }
+  .ely-history h2 { font-size: 38px; }
+}
+
+

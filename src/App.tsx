@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import lilth from "../nthumb.png";
 import vanneaher from "../pthumb.png";
-import locked from "../thumb.png";
+import locked from "../kthumb.png";
+import elytria from "../athumb.png";
+import { elytria as elytriaCharacter } from "./data/elytria";
 import LilthPage from "./pages/characters/LilthPage";
 import VanneaherPage from "./pages/characters/VanneaherPage";
-import LockedCharacterThreePage from "./pages/characters/LockedCharacterThreePage";
+import ElytriaPage from "./pages/characters/ElytriaPage";
 import LockedCharacterFourPage from "./pages/characters/LockedCharacterFourPage";
 import { AppLink, usePathname } from "./navigation";
 import { HomeAtmosphere, useHomeEffects } from "./HomeEffects";
@@ -12,9 +14,10 @@ import MainIntro from "./MainIntro";
 import type { MainIntroHandle } from "./MainIntro";
 import "./Entrance.css";
 import HistoryPage from "./pages/HistoryPage";
-import AvailableCharactersPage from './pages/AvailableCharactersPage';
-import AvailableCharacterPage from './pages/AvailableCharacterPage';
-import { availableCharacters } from './data/availableCharacters';
+import { GameMasterPanel, PlayerScreen } from "./pages/SessionPage";
+import AvailableCharactersPage from "./pages/AvailableCharactersPage";
+import AvailableCharacterPage from "./pages/AvailableCharacterPage";
+import { availableCharacters } from "./data/availableCharacters";
 
 const heroes = [
   {
@@ -34,19 +37,19 @@ const heroes = [
     Page: VanneaherPage,
   },
   {
-    slug: "nieodblokowana-3",
-    name: "Jeszcze w cieniu",
-    title: "Ta historia czeka na swój początek.",
-    art: locked,
-    locked: true,
-    Page: LockedCharacterThreePage,
+    slug: "elytria",
+    name: elytriaCharacter.name,
+    title: elytriaCharacter.title,
+    art: elytria,
+    locked: false,
+    Page: ElytriaPage,
   },
   {
     slug: "nieodblokowana-4",
-    name: "Jeszcze w cieniu",
-    title: "Ta historia czeka na swój początek.",
+    name: "Vraska",
+    title: "Lekarka co łaska",
     art: locked,
-    locked: true,
+    locked: false,
     Page: LockedCharacterFourPage,
   },
 ];
@@ -56,38 +59,65 @@ export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const character = heroes.find((hero) => path === `/postacie/${hero.slug}`);
   const isHistory = path === "/historia";
-  const isAvailableCharacters = path === '/postacie-do-wyboru';
-  const availableCharacter = availableCharacters.find(entry => path === `/postacie-do-wyboru/${entry.id}`);
+  const sessionTitle =
+    path === "/mg" ? "Panel MG" : path === "/ekran" ? "Ekran graczy" : null;
+  const isAvailableCharacters = path === "/postacie-do-wyboru";
+  const availableCharacter = availableCharacters.find(
+    (entry) => path === `/postacie-do-wyboru/${entry.id}`,
+  );
 
   useEffect(() => {
-    document.title = !hasEntered
-      ? "Legenda o Czterech Pomyłkach"
-      : availableCharacter
-        ? `${availableCharacter.name} · Postacie do wyboru`
-      : isAvailableCharacters
-        ? 'Postacie do wyboru · Legenda o Czterech Pomyłkach'
-      : isHistory
-        ? "Historia gry · Legenda o Czterech Pomyłkach"
-        : character
-          ? `${character.name} · Legenda o Czterech Pomyłkach`
-          : "Legenda o Czterech Pomyłkach";
-  }, [character, isHistory, isAvailableCharacters, availableCharacter, hasEntered]);
+    document.title =
+      sessionTitle ??
+      (!hasEntered
+        ? "Legenda o Czterech Pomyłkach"
+        : availableCharacter
+          ? `${availableCharacter.name} · Postacie do wyboru`
+          : isAvailableCharacters
+            ? "Postacie do wyboru · Legenda o Czterech Pomyłkach"
+            : isHistory
+              ? "Historia gry · Legenda o Czterech Pomyłkach"
+              : character
+                ? `${character.name} · Legenda o Czterech Pomyłkach`
+                : "Legenda o Czterech Pomyłkach");
+  }, [
+    character,
+    isHistory,
+    isAvailableCharacters,
+    availableCharacter,
+    hasEntered,
+    sessionTitle,
+  ]);
+
+  if (path === "/mg") return <GameMasterPanel />;
+  if (path === "/ekran") return <PlayerScreen />;
 
   const Page = character?.Page;
   return (
     <>
       {!hasEntered ? (
-        <HomePage hasEntered={false} onEnter={() => setHasEntered(true)} />
+        <HomePage
+          hasEntered={false}
+          showSessionLinks={!path}
+          onEnter={() => setHasEntered(true)}
+        />
       ) : Page ? (
         <Page />
       ) : availableCharacter ? (
-        <AvailableCharacterPage key={availableCharacter.id} character={availableCharacter} />
+        <AvailableCharacterPage
+          key={availableCharacter.id}
+          character={availableCharacter}
+        />
       ) : isHistory ? (
         <HistoryPage />
       ) : isAvailableCharacters ? (
         <AvailableCharactersPage />
       ) : (
-        <HomePage hasEntered onEnter={() => setHasEntered(true)} />
+        <HomePage
+          hasEntered
+          showSessionLinks={!path}
+          onEnter={() => setHasEntered(true)}
+        />
       )}
     </>
   );
@@ -95,9 +125,11 @@ export default function App() {
 
 function HomePage({
   hasEntered,
+  showSessionLinks,
   onEnter,
 }: {
   hasEntered: boolean;
+  showSessionLinks: boolean;
   onEnter: () => void;
 }) {
   const homeRef = useHomeEffects(hasEntered);
@@ -125,6 +157,12 @@ function HomePage({
       ref={homeRef}
       className={`chronicle ${!hasEntered ? "home-awaiting-entry" : ""} ${departing ? "home-entering" : ""}`}
     >
+      {showSessionLinks && (
+        <nav className="home-session-links" aria-label="Widoki sesji">
+          <AppLink href="/mg">MG</AppLink>
+          <AppLink href="/ekran">Ekran</AppLink>
+        </nav>
+      )}
       {((!hasEntered && !introActive) || departing) && (
         <div className={`entrance ${departing ? "entrance-departing" : ""}`}>
           <div
@@ -218,7 +256,10 @@ function HomePage({
             ✦
           </span>
         </AppLink>
-        <AppLink className="home-roster-link" href="/postacie-do-wyboru"><span aria-hidden="true">◇</span> Postacie do wyboru <span aria-hidden="true">↗</span></AppLink>
+        <AppLink className="home-roster-link" href="/postacie-do-wyboru">
+          <span aria-hidden="true">◇</span> Postacie do wyboru{" "}
+          <span aria-hidden="true">↗</span>
+        </AppLink>
       </div>
       <MainIntro
         ref={introRef}

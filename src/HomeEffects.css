@@ -20,6 +20,21 @@
 .chronicle .hero-panel:nth-child(4) { animation-delay: .36s; }
 .chronicle .hero-lilth-frigidus-aameah { --hero-accent: 146, 208, 240; }
 .chronicle .hero-vanneaher { --hero-accent: 167, 211, 137; }
+.chronicle .hero-elytria { --hero-accent: 195, 145, 240; }
+.chronicle .hero-lilth-frigidus-aameah .panel-shade { background: linear-gradient(180deg, #0e253540, transparent 30%, #0c223038 48%, #09131ced 100%); }
+.chronicle .hero-vanneaher .panel-shade { background: linear-gradient(180deg, #132e1940, transparent 30%, #10291938 48%, #09170eed 100%); }
+.chronicle .hero-lilth-frigidus-aameah .panel-number, .chronicle .hero-lilth-frigidus-aameah .character-link,
+.chronicle .hero-vanneaher .panel-number, .chronicle .hero-vanneaher .character-link { color: rgb(var(--hero-accent)); }
+.chronicle .hero-lilth-frigidus-aameah .panel-number > span { color: #c4e5efb3; }
+.chronicle .hero-vanneaher .panel-number > span { color: #d0e7c4b3; }
+.chronicle .hero-lilth-frigidus-aameah .hero-title { color: #b7dff1; }
+.chronicle .hero-vanneaher .hero-title { color: #c2dfac; }
+.chronicle .hero-lilth-frigidus-aameah:focus-visible, .chronicle .hero-vanneaher:focus-visible { outline-color: rgb(var(--hero-accent)); }
+.chronicle .hero-elytria .panel-shade { background: linear-gradient(180deg, #210e3540, transparent 30%, #1d0c3038 48%, #10091ced 100%); }
+.chronicle .hero-elytria .panel-number, .chronicle .hero-elytria .character-link { color: rgb(var(--hero-accent)); }
+.chronicle .hero-elytria .panel-number > span { color: #ddc4efb3; }
+.chronicle .hero-elytria .hero-title { color: #d8b7f1; }
+.chronicle .hero-elytria:focus-visible { outline-color: rgb(var(--hero-accent)); }
 .chronicle .hero-panel::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--light-x) var(--light-y), rgba(var(--hero-accent), .15), transparent 75%); opacity: 0; transition: opacity .6s; }
 .chronicle .hero-panel::after { content: ''; position: absolute; z-index: 2; inset: 12px; pointer-events: none; border: 1px solid rgba(var(--hero-accent), 0); clip-path: polygon(0 0, 32px 0, 32px 1px, calc(100% - 32px) 1px, calc(100% - 32px) 0, 100% 0, 100% 32px, calc(100% - 1px) 32px, calc(100% - 1px) calc(100% - 32px), 100% calc(100% - 32px), 100% 100%, calc(100% - 32px) 100%, calc(100% - 32px) calc(100% - 1px), 32px calc(100% - 1px), 32px 100%, 0 100%); transition: border-color .5s; }
 .chronicle .hero-panel:hover::before, .chronicle .hero-panel:focus-visible::before { opacity: 1; }

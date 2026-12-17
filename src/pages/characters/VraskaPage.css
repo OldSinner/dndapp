@@ -1,0 +1,85 @@
+.vraska-page { min-height: 100svh; background: radial-gradient(ellipse at 85% 10%, #67252d55, transparent 45%), #180d10; color: #f0e5e3; }
+.vraska-container { max-width: 1400px; margin: 0 auto; padding: 0 56px; }
+.vraska-navigation { display: flex; justify-content: space-between; align-items: center; min-height: 92px; gap: 20px; font: 10px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .16em; color: #b59a9d; }
+.vraska-page a { color: inherit; text-decoration: none; }
+.vraska-page a:hover { color: #f0b2b1; }
+.vraska-page a:focus-visible { outline: 2px solid #e0807b; outline-offset: 6px; }
+.vraska-navigation > a { color: #e2b1ad; }
+.vraska-navigation > span > span { padding: 0 14px; color: #795056; }
+.vraska-profile { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid #a8586040; background: #3a1c2255; }
+.vraska-portrait { position: relative; margin: 0; min-height: 470px; overflow: hidden; }
+.vraska-portrait::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, #180d10bf); pointer-events: none; }
+.vraska-portrait img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.vraska-portrait figcaption { position: absolute; bottom: 25px; left: 28px; z-index: 1; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #f0d7d1; }
+.vraska-portrait figcaption span { margin-right: 10px; }
+.vraska-identity { padding: clamp(28px, 3.5vw, 56px); align-self: center; }
+.vraska-eyebrow, .vraska-field-label, .vraska-facts dt, .vraska-pending { font: 9px/1.6 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .2em; }
+.vraska-eyebrow { color: #c29499; margin: 0 0 32px; }
+.vraska-eyebrow > span { padding: 0 8px; color: #71444b; }
+.vraska-field-label { color: #c59b9d; }
+.vraska-identity h1 { font-size: clamp(40px, 4.8vw, 72px); font-weight: 400; margin: 7px 0; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.vraska-subtitle { color: #edaaa6; font-size: 20px; font-style: italic; margin: 0; }
+.vraska-divider { display: flex; align-items: center; gap: 16px; color: #df837e; margin: 25px 0; }
+.vraska-divider::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, #c15c6555, transparent); }
+.vraska-facts { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0 0 28px; gap: 16px; }
+.vraska-facts dt { color: #c5a4a5; }
+.vraska-facts dd { margin: 8px 0 0; color: #e3cbca; font-size: 16px; }
+.vraska-description h2 { font-size: 17px; font-weight: normal; margin: 0 0 10px; }
+.vraska-description > p { font: 13px/1.9 system-ui, sans-serif; margin: 0; color: #d0babc; }
+.vraska-description > p + p { margin-top: 16px; }
+.vraska-placeholder { color: #ba999c; font: italic 13px/1.9 system-ui, sans-serif; }
+.vraska-description .vraska-placeholder { margin: 0; }
+.vraska-abilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 40px 0 48px; }
+.vraska-section { padding: 0 30px; border-right: 1px solid #a8586035; scroll-margin-top: 24px; }
+.vraska-section:first-child { padding-left: 0; }
+.vraska-section:last-child { padding-right: 0; border: 0; }
+.vraska-section-heading { display: flex; gap: 13px; align-items: baseline; }
+.vraska-section-number { color: #e48d82; font-size: 12px; }
+.vraska-section h2 { font-size: clamp(18px, 1.9vw, 25px); font-weight: 400; margin: 0; }
+.vraska-entries { list-style: none; padding: 0; margin: 24px 0 0; }
+.vraska-entries li { padding: 18px 0; border-bottom: 1px solid #a8586030; }
+.vraska-entries h3, .vraska-entries h4 { font-weight: normal; font-size: 18px; margin: 0 0 8px; }
+.vraska-entry-detail { display: block; font: 10px/1.6 system-ui, sans-serif; color: #e19a91; margin-bottom: 10px; }
+.vraska-racial-traits { margin-top: 32px; }
+.vraska-racial-traits > h3 { color: #edaaa6; font-weight: normal; font-size: 22px; margin: 0; }
+.vraska-entries p { font: 13px/1.9 system-ui, sans-serif; margin: 0; color: #d0babc; }
+.vraska-entries blockquote { margin: 16px 0 0; padding-left: 14px; border-left: 1px solid #c15c6566; color: #edaaa6; font-size: 14px; font-style: italic; line-height: 1.7; }
+.vraska-entry-rules { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 18px 0 0; }
+.vraska-entry-rules dt { color: #c29499; font: 8px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.vraska-entry-rules dd { margin: 4px 0 0; color: #e2b1ad; font-size: 12px; line-height: 1.5; }
+.vraska-empty { padding: 35px 0 16px; min-height: 170px; }
+.vraska-empty > span:first-child { font-size: 25px; color: #b76d72; }
+.vraska-empty p { color: #c19b9d; font-size: 14px; font-style: italic; line-height: 1.6; margin: 12px 0 10px; }
+.vraska-pending { display: inline-block; color: #ad888b; font-size: 8px; }
+.vraska-history { border-top: 1px solid #a8586050; border-bottom: 1px solid #a8586030; padding: 50px 24px 60px; background: radial-gradient(ellipse at center top, #c15c650b, transparent 70%); scroll-margin-top: 24px; text-align: center; }
+.vraska-history-heading { text-align: center; }
+.vraska-history h2 { font-size: 44px; font-weight: 400; margin: 0 0 15px; }
+.vraska-history-ornament { color: #dd8179; font-size: 16px; }
+.vraska-history-text { max-width: 720px; margin: 30px auto 0; font-size: 17px; line-height: 1.9; color: #d0babc; text-align: left; }
+.vraska-history-text p { margin: 0 0 16px; white-space: pre-line; }
+.vraska-history > .vraska-placeholder { max-width: 720px; margin: 30px auto 0; font-size: 17px; }
+.vraska-footer { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; color: #a98589; font-size: 11px; letter-spacing: .08em; }
+@media (min-width: 1600px) { .vraska-portrait { min-height: 530px; } }
+@media (max-width: 900px) {
+  .vraska-container { padding: 0 28px; }
+  .vraska-profile { grid-template-columns: 1fr 1fr; }
+  .vraska-portrait { min-height: 460px; }
+  .vraska-identity { padding: 28px; }
+  .vraska-section { padding: 0 18px; }
+}
+@media (max-width: 650px) {
+  .vraska-container { padding: 0 20px; }
+  .vraska-navigation { min-height: 74px; font-size: 8px; letter-spacing: .1em; }
+  .vraska-profile { grid-template-columns: 1fr; }
+  .vraska-portrait { min-height: 0; aspect-ratio: 1.15; }
+  .vraska-portrait img { object-position: 50% 30%; }
+  .vraska-identity { padding: 28px 24px; }
+  .vraska-eyebrow { margin-bottom: 22px; }
+  .vraska-identity h1 { font-size: 48px; }
+  .vraska-abilities { grid-template-columns: 1fr; padding: 12px 0 28px; }
+  .vraska-section, .vraska-section:first-child, .vraska-section:last-child { border: 0; border-bottom: 1px solid #a8586030; padding: 28px 0 16px; }
+  .vraska-section h2 { font-size: 25px; }
+  .vraska-empty { min-height: 0; padding-top: 24px; }
+  .vraska-history { padding: 40px 12px; }
+  .vraska-history h2 { font-size: 38px; }
+}

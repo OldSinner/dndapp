@@ -7,14 +7,13 @@ import { elytria as elytriaCharacter } from "./data/elytria";
 import LilthPage from "./pages/characters/LilthPage";
 import VanneaherPage from "./pages/characters/VanneaherPage";
 import ElytriaPage from "./pages/characters/ElytriaPage";
-import LockedCharacterFourPage from "./pages/characters/LockedCharacterFourPage";
+import VraskaPage from "./pages/characters/VraskaPage";
 import { AppLink, usePathname } from "./navigation";
 import { HomeAtmosphere, useHomeEffects } from "./HomeEffects";
 import MainIntro from "./MainIntro";
 import type { MainIntroHandle } from "./MainIntro";
 import "./Entrance.css";
 import HistoryPage from "./pages/HistoryPage";
-import { GameMasterPanel, PlayerScreen } from "./pages/SessionPage";
 import AvailableCharactersPage from "./pages/AvailableCharactersPage";
 import AvailableCharacterPage from "./pages/AvailableCharacterPage";
 import { availableCharacters } from "./data/availableCharacters";
@@ -45,12 +44,12 @@ const heroes = [
     Page: ElytriaPage,
   },
   {
-    slug: "nieodblokowana-4",
+    slug: "vraska",
     name: "Vraska",
     title: "Lekarka co łaska",
     art: locked,
     locked: false,
-    Page: LockedCharacterFourPage,
+    Page: VraskaPage,
   },
 ];
 
@@ -88,9 +87,6 @@ export default function App() {
     hasEntered,
     sessionTitle,
   ]);
-
-  if (path === "/mg") return <GameMasterPanel />;
-  if (path === "/ekran") return <PlayerScreen />;
 
   const Page = character?.Page;
   return (
